@@ -223,7 +223,9 @@ and let the preview open the full source.
 A screenshot of an app that has light and dark themes comes in both: two
 `<img>` elements with `theme-light-only` and `theme-dark-only` in one button,
 and `data-preview-src-dark` beside `data-preview-src`, so the card and the
-preview match the page's theme. Crop to the app's content so its background
+preview match the page's theme. The dark copy is stacked on the light one and
+cross-fades over `--motion-theme`, the same fade as the page colours, so the
+image never changes ahead of the page. Crop to the app's content so its background
 doesn't run into the page's.
 
 Print hides the image-preview dialog and its backdrop, including when a

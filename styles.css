@@ -117,6 +117,9 @@ a { color: var(--accent); text-decoration: none; }
     transition: color var(--motion-theme) ease, background-color var(--motion-theme) ease,
       border-color var(--motion-theme) ease, text-decoration-color var(--motion-theme) ease !important;
   }
+  .theme-changing .project-image-button img.theme-dark-only {
+    transition: opacity var(--motion-theme) ease !important;
+  }
   .theme-changing .image-preview-dialog {
     transition: color var(--motion-theme) ease, background-color var(--motion-theme) ease,
       border-color var(--motion-theme) ease, opacity var(--motion) ease, transform var(--motion) ease,
@@ -439,15 +442,20 @@ h3 .subtitle::before,
   display: block;
 }
 
-/* Screenshots of themed apps come in a light and a dark copy; show the one matching the page.
-   Hidden lazy images are never fetched, so each visitor downloads one copy. */
-.project-image-button img.theme-dark-only { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .project-image-button img.theme-light-only { display: none; }
-  :root:not([data-theme="light"]) .project-image-button img.theme-dark-only { display: block; }
+/* Screenshots of themed apps come in a light and a dark copy. The dark copy sits on top of the
+   light one and fades in and out with the page's own theme fade, so the image changes in step
+   with the colours instead of jumping ahead of them. */
+.project-image-button:has(img.theme-dark-only) { position: relative; }
+.project-image-button img.theme-dark-only {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
 }
-:root[data-theme="dark"] .project-image-button img.theme-light-only { display: none; }
-:root[data-theme="dark"] .project-image-button img.theme-dark-only { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .project-image-button img.theme-dark-only { opacity: 1; }
+}
+:root[data-theme="dark"] .project-image-button img.theme-dark-only { opacity: 1; }
 
 .image-preview-open { overflow: hidden; }
 .image-preview-dialog:not([open]) { display: none; }
