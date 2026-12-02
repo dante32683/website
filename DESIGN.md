@@ -114,6 +114,11 @@ when the primary pointer can hover, so a touchscreen keeps no hover treatment.
   navigation crossfades with `--motion` where view transitions are supported.
 - Theme text, borders, and surfaces fade together with `--motion-theme`,
   including automatic OS changes. Reduced motion disables these animations.
+- Everything that changes with the theme changes in step with that fade:
+  nothing may switch instantly while the page around it is still fading.
+  Images with light and dark copies cross-fade over `--motion-theme` (see
+  Images); a new themed element gets a transition inside `.theme-changing`,
+  since that class's `!important` transitions cover only colours.
 - Links and buttons respond immediately while pressed; hover feedback applies
   only to a pointer that supports it. Preserve native keyboard focus and controls.
 - Keep the preview image through its exit, and return focus to its trigger.
