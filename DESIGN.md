@@ -220,6 +220,12 @@ homepage entry. A project page may stack several in one
 `.project-images-grid`, 1.5rem apart. Crop an image to the part that matters
 and let the preview open the full source.
 
+A screenshot of an app that has light and dark themes comes in both: two
+`<img>` elements with `theme-light-only` and `theme-dark-only` in one button,
+and `data-preview-src-dark` beside `data-preview-src`, so the card and the
+preview match the page's theme. Crop to the app's content so its background
+doesn't run into the page's.
+
 Print hides the image-preview dialog and its backdrop, including when a
 preview is open. It also removes the preview's page scroll lock so the
 portfolio remains available in the printed document.

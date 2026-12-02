@@ -439,6 +439,16 @@ h3 .subtitle::before,
   display: block;
 }
 
+/* Screenshots of themed apps come in a light and a dark copy; show the one matching the page.
+   Hidden lazy images are never fetched, so each visitor downloads one copy. */
+.project-image-button img.theme-dark-only { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .project-image-button img.theme-light-only { display: none; }
+  :root:not([data-theme="light"]) .project-image-button img.theme-dark-only { display: block; }
+}
+:root[data-theme="dark"] .project-image-button img.theme-light-only { display: none; }
+:root[data-theme="dark"] .project-image-button img.theme-dark-only { display: block; }
+
 .image-preview-open { overflow: hidden; }
 .image-preview-dialog:not([open]) { display: none; }
 .image-preview-dialog {
