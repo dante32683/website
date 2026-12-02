@@ -12,6 +12,7 @@ The source for Dante Martin's personal website and portfolio. It is static HTML 
 
 - `index.html` - **Main file.** Homepage portfolio summary plus small progressive-enhancement JavaScript.
 - `projects/<slug>/index.html` - Static detail pages for featured projects that need more evidence than the homepage entry can hold (currently Baja).
+- `resume.pdf` - The public resume, linked from the sidebar. A copy of Life's `projects/internships/artifacts/dante-martin-public-resume.pdf` (built by `build_hardware_resume.py` there); recopy it whenever that changes.
 - `styles.css` - High-contrast, minimal CSS styling using custom property themes (green color palette) with smooth transitions, native responsive queries, and dedicated print stylesheets.
 - `DESIGN.md` - Visual tokens and components.
 - `STANDARDS.md` - Content structure, writing style, and code conventions.
