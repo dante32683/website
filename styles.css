@@ -109,6 +109,11 @@ a { color: var(--accent); text-decoration: none; }
   height: 0.875rem;
   margin-right: 0.3125rem;
   vertical-align: -0.125rem;
+  /* The icons' outlines touch the 16-unit viewBox edge; at fractional zoom the
+     svg box clips their antialiased right edge, so let it draw past the box and
+     keep flex layouts from shrinking it. */
+  overflow: visible;
+  flex-shrink: 0;
 }
 
 /* Same-document theme changes fade all themed surfaces and text together. */
